@@ -1,0 +1,6 @@
+{
+  "name": "TRUXO",
+  "description": "Enterprise-grade SaaS logistics return-load marketplace platform connecting truck owners with customers to fill every empty mile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

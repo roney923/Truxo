@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information and system roles",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique Firebase internal UID" },
+        "name": { "type": "string", "description": "The user's full name" },
+        "email": { "type": "string", "format": "email", "description": "Verified email address" },
+        "phone": { "type": "string", "description": "Contact phone number" },
+        "role": { "type": "string", "enum": ["Customer", "Truck Owner", "Admin", "Investor", "Driver"], "description": "SaaS Workspace role" },
+        "company": { "type": "string", "description": "Registered company name" },
+        "rating": { "type": "number", "description": "Average review rating" },
+        "avatar": { "type": "string", "description": "Avatar image URL" },
+        "isVerified": { "type": "boolean", "description": "Verification status flag" }
+      },
+      "required": ["id", "name", "email", "role"]
+    },
+    "Truck": {
+      "title": "Vehicle Asset",
+      "description": "Registered shipping vehicles and heavy trailers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "vehicleType": { "type": "string", "enum": ["Trailer", "Container", "LCV", "Mini Truck", "Hyva", "Tanker", "Open Body", "Closed Body", "Refrigerated Truck"] },
+        "capacity": { "type": "number" },
+        "rcUrl": { "type": "string" },
+        "insuranceUrl": { "type": "string" },
+        "permitUrl": { "type": "string" },
+        "isApproved": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Available", "On Trip", "Maintenance"] }
+      },
+      "required": ["id", "ownerId", "vehicleNumber", "vehicleType", "capacity", "isApproved", "status"]
+    },
+    "Load": {
+      "title": "Return Trip Voyage",
+      "description": "Empty backhaul trucks seeking cargos",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "truckId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "ownerPhone": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "vehicleType": { "type": "string" },
+        "capacityAvailable": { "type": "number" },
+        "currentLocation": { "type": "string" },
+        "loadingPoint": { "type": "string" },
+        "destination": { "type": "string" },
+        "availableDate": { "type": "string" },
+        "expectedArrival": { "type": "string" },
+        "pricePerTon": { "type": "number" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverPhone": { "type": "string" },
+        "rating": { "type": "number" }
+      },
+      "required": ["id", "truckId", "ownerId", "vehicleNumber", "vehicleType", "capacityAvailable", "currentLocation", "destination", "pricePerTon"]
+    },
+    "Shipment": {
+      "title": "Shipment Order",
+      "description": "Active cargo transport contracts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "tripId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverPhone": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "pickupLocation": { "type": "string" },
+        "deliveryLocation": { "type": "string" },
+        "goodsType": { "type": "string" },
+        "weight": { "type": "number" },
+        "value": { "type": "number" },
+        "pricePaid": { "type": "number" },
+        "paymentStatus": { "type": "string" },
+        "status": { "type": "string" },
+        "currentLat": { "type": "number" },
+        "currentLng": { "type": "number" },
+        "eta": { "type": "string" },
+        "speed": { "type": "number" },
+        "isDeviated": { "type": "boolean" }
+      },
+      "required": ["id", "tripId", "customerId", "pickupLocation", "deliveryLocation", "status", "pricePaid"]
+    },
+    "Booking": {
+      "title": "Return Truck Booking",
+      "description": "Customer reservations of backhaul trucks",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "tripId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverPhone": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "vehicleType": { "type": "string" },
+        "pickupLocation": { "type": "string" },
+        "deliveryLocation": { "type": "string" },
+        "goodsType": { "type": "string" },
+        "weight": { "type": "number" },
+        "value": { "type": "number" },
+        "pricePaid": { "type": "number" },
+        "paymentStatus": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "tripId", "customerId", "pickupLocation", "deliveryLocation", "vehicleType", "pricePaid", "status", "createdAt"]
+    },
+    "Tracking": {
+      "title": "Live GPS Track Record",
+      "description": "Spatial telemetry stream of shipments",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "shipmentId": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "vehicleType": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverPhone": { "type": "string" },
+        "status": { "type": "string" },
+        "currentLat": { "type": "number" },
+        "currentLng": { "type": "number" },
+        "originLat": { "type": "number" },
+        "originLng": { "type": "number" },
+        "destLat": { "type": "number" },
+        "destLng": { "type": "number" },
+        "pickupLocation": { "type": "string" },
+        "deliveryLocation": { "type": "string" },
+        "eta": { "type": "string" },
+        "speed": { "type": "number" },
+        "isDeviated": { "type": "boolean" },
+        "lastUpdated": { "type": "string" }
+      },
+      "required": ["id", "shipmentId", "vehicleNumber", "status", "currentLat", "currentLng", "lastUpdated"]
+    },
+    "InsuranceRequest": {
+      "title": "Cargo Insurance Ledger",
+      "description": "Secure insurance requests for commercial freight shipments",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "cargoValue": { "type": "number" },
+        "cargoType": { "type": "string" },
+        "weight": { "type": "number" },
+        "distance": { "type": "number" },
+        "premium": { "type": "number" },
+        "coverageAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Claimed"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "customerId", "cargoValue", "cargoType", "premium", "coverageAmount", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Stores user logins and organizational roles"
+    },
+    "/trucks/{truckId}": {
+      "schema": { "$ref": "#/entities/Truck" },
+      "description": "Owner registered vehicles and commercial truck units"
+    },
+    "/loads/{loadId}": {
+      "schema": { "$ref": "#/entities/Load" },
+      "description": "Posted trip returns and empty freight capacities seekers"
+    },
+    "/shipments/{shipmentId}": {
+      "schema": { "$ref": "#/entities/Shipment" },
+      "description": "Active shipping agreements and billing statuses"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Historic and active load reservations"
+    },
+    "/tracking/{trackingId}": {
+      "schema": { "$ref": "#/entities/Tracking" },
+      "description": "Live GPS state and route deviations"
+    },
+    "/insurance_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/InsuranceRequest" },
+      "description": "Requested security coverage requests"
+    }
+  }
+}
