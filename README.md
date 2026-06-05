@@ -191,6 +191,4 @@ The platform is continuously being enhanced with new logistics features, improve
 ## 📄 License
 
 This project is developed for educational, research, and portfolio purposes.
-=======
 
->>>>>>> 3d2b311ac2dc495c7ad65e67fd19607dd47dc87c
